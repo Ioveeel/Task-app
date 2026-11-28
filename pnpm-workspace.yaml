@@ -3,6 +3,8 @@ packages:
   - "packages/*"
 
 allowBuilds:
-  esbuild: set this to true or false
   sharp: false
   unrs-resolver: false
+  esbuild: true
+  prisma: true
+  "@prisma/engines": true

@@ -1,20 +1,19 @@
 import express from "express";
-import { prisma } from "./db.js";
+import cookieParser from "cookie-parser";
+import { env } from "./env.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 const app = express();
-const PORT = 4000;
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-app.get("/users", async (_req, res) => {
-  const users = await prisma.user.findMany();
-  res.json(users);
-});
+app.use("/auth", authRouter);
 
-app.listen(PORT, () => {
-  console.log(`API running on http://localhost:${PORT}`);
+app.listen(env.PORT, () => {
+  console.log(`API running on http://localhost:${env.PORT}`);
 });

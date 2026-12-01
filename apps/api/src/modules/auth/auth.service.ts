@@ -33,3 +33,10 @@ export async function loginUser(input: LoginInput) {
 
   return { id: user.id, email: user.email, name: user.name };
 }
+
+export function getUserById(id: string) {
+  return prisma.user.findUnique({
+    where: { id },
+    select: { id: true, email: true, name: true, createdAt: true },
+  });
+}

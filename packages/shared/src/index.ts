@@ -13,3 +13,9 @@ export const loginSchema = z.object({
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+export type PublicUser = {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: string;
+};

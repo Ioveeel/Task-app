@@ -1,9 +1,20 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { registerSchema } from "@taskapp/shared";
+import { Field } from "@/components/field";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 type FieldErrors = Partial<Record<"email" | "name" | "password", string[]>>;
 
@@ -57,83 +68,51 @@ export default function RegisterPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <form
-        onSubmit={handleSubmit}
-        noValidate
-        className="flex w-full max-w-sm flex-col gap-4"
-      >
-        <h1 className="text-2xl font-bold">Create account</h1>
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle className="text-2xl">Create account</CardTitle>
+          <CardDescription>Enter your details to get started</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} noValidate className="grid gap-4">
+            <Field
+              label="Name"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              errors={errors.name}
+            />
+            <Field
+              label="Email"
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange}
+              errors={errors.email}
+            />
+            <Field
+              label="Password"
+              name="password"
+              type="password"
+              value={form.password}
+              onChange={handleChange}
+              errors={errors.password}
+            />
 
-        <Field
-          label="Name"
-          name="name"
-          value={form.name}
-          onChange={handleChange}
-          errors={errors.name}
-        />
-        <Field
-          label="Email"
-          name="email"
-          type="email"
-          value={form.email}
-          onChange={handleChange}
-          errors={errors.email}
-        />
-        <Field
-          label="Password"
-          name="password"
-          type="password"
-          value={form.password}
-          onChange={handleChange}
-          errors={errors.password}
-        />
+            {message && <p className="text-sm text-destructive">{message}</p>}
 
-        {message && <p className="text-sm text-red-600">{message}</p>}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded-md bg-black px-4 py-2 text-white disabled:opacity-50 dark:bg-white dark:text-black"
-        >
-          {loading ? "Creating..." : "Create account"}
-        </button>
-      </form>
+            <Button type="submit" disabled={loading} className="w-full">
+              {loading ? "Creating..." : "Create account"}
+            </Button>
+          </form>
+        </CardContent>
+        <CardFooter className="justify-center text-sm text-muted-foreground">
+          Already have an account?&nbsp;
+          <Link href="/login" className="underline">
+            Log in
+          </Link>
+        </CardFooter>
+      </Card>
     </main>
-  );
-}
-
-type FieldProps = {
-  label: string;
-  name: string;
-  type?: string;
-  value: string;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  errors?: string[];
-};
-
-function Field({
-  label,
-  name,
-  type = "text",
-  value,
-  onChange,
-  errors,
-}: FieldProps) {
-  return (
-    <label className="flex flex-col gap-1">
-      <span className="text-sm font-medium">{label}</span>
-      <input
-        name={name}
-        type={type}
-        value={value}
-        onChange={onChange}
-        className="rounded-md border border-gray-300 px-3 py-2 dark:border-gray-700 dark:bg-gray-900"
-      />
-      {errors?.map((error) => (
-        <span key={error} className="text-sm text-red-600">
-          {error}
-        </span>
-      ))}
-    </label>
   );
 }

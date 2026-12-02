@@ -6,7 +6,7 @@ export default async function DashboardPage() {
   const user = await getCurrentUser();
 
   if (!user) {
-    redirect("/login");
+    redirect("/refresh?next=/dashboard");
   }
 
   return (
